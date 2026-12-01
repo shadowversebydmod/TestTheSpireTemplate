@@ -4,7 +4,11 @@ Chinese: [README.md](README.md)
 
 TestTheSpireTemplate is a Slay the Spire 2 character mod template. It keeps the Godot mod project, C# code, BaseLib, MinionLib, a TestTheSpire test project, local API references, and skills in one repository. Developers can start character and card design from that project shape, and the AI can enter the work through the local source, tests, and skill instructions already present in the repo.
 
+This template targets STS2 0.114.0 with TestTheSpire 0.1.8, BaseLib 3.4.9, and MinionLib 0.7.1. The BaseLib NuGet package omits its required BaseLibCompatibilityHelper. The template includes the release DLL and manifest in `dependencies/` and deploys both on build. [BaseLib 3.4.9 release](https://github.com/Alchyr/BaseLib-StS2/releases/tag/v3.4.9)
+
 After a developer gives the AI card text, the STS2 path, and expected test coverage, the AI can inspect `local/sts2-decompiled/`, `local/BaseLib-StS2/`, `local/MinionLib/`, and nearby examples before changing code, localization, and tests. Tests run through MSBuild targets that launch STS2 in the headless TestTheSpire flow, so review output can point to the exact card and combat path that failed.
+
+The default build deploys a DLL-only mod for headless tests. To load the localization and art in a Godot export, set `has_pck` to `true` in the mod manifest and deploy the exported PCK beside the DLL.
 
 ## Problem
 
@@ -27,6 +31,7 @@ Install the template and create a project:
 git clone --recurse-submodules https://github.com/shadowversebydmod/TestTheSpireTemplate.git
 cd TestTheSpireTemplate
 
+git submodule update --init --recursive
 dotnet new install .
 dotnet new testthespire-sts2-character \
   -n MyFirstMod \
@@ -34,11 +39,14 @@ dotnet new testthespire-sts2-character \
   --ModAuthor "Your Name"
 ```
 
-Initialize submodules in the new project. `local/BaseLib-StS2`, `local/MinionLib`, and `bundled_skills` all come from `.gitmodules`. The `dotnet new` output already contains `.agents/skills`; after submodule initialization, the upstream skill source is visible as well:
+Initialize the API source submodules in the generated project with the revisions recorded by the template checkout.
 
 ```bash
 cd ../MyFirstMod
 git init
+git add .gitmodules
+git -C ../TestTheSpireTemplate ls-files --stage -- bundled_skills local/BaseLib-StS2 local/MinionLib | git update-index --index-info
+git submodule update --init --dissociate --reference ../TestTheSpireTemplate/bundled_skills -- bundled_skills
 git submodule update --init --recursive
 ```
 

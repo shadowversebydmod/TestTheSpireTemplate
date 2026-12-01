@@ -6,9 +6,9 @@
         <Nullable>enable</Nullable>
         <AssemblyName>CharMod_tests</AssemblyName>
         <RootNamespace>CharMod.Tests</RootNamespace>
-        <RestoreSources>$(MSBuildProjectDirectory)/../../TestTheSpire/artifacts/packages;https://api.nuget.org/v3/index.json;$(RestoreSources)</RestoreSources>
+        <RestoreAdditionalProjectSources Condition="Exists('$(MSBuildProjectDirectory)/../../TestTheSpire/artifacts/packages')">$(RestoreAdditionalProjectSources);$(MSBuildProjectDirectory)/../../TestTheSpire/artifacts/packages</RestoreAdditionalProjectSources>
         <Sts2MainModId>CharMod</Sts2MainModId>
-        <Sts2RequiredModIds>BaseLib;MinionLib</Sts2RequiredModIds>
+        <Sts2RequiredModIds>BaseLibCompatibilityHelper;BaseLib;MinionLib</Sts2RequiredModIds>
         <Sts2DisableOtherMods>true</Sts2DisableOtherMods>
         <Sts2TestModAuthor>ModTemplate-StS2</Sts2TestModAuthor>
         <Sts2TestModDescription>Headless combat smoke tests for CharMod.</Sts2TestModDescription>
@@ -20,9 +20,9 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.0" />
-        <PackageReference Include="FuYnAloft.Sts2.MinionLib" Version="0.6.2" />
-        <PackageReference Include="TestTheSpire" Version="0.1.7" />
+        <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.9" />
+        <PackageReference Include="FuYnAloft.Sts2.MinionLib" Version="0.7.1" />
+        <PackageReference Include="TestTheSpire" Version="0.1.8" />
         <AdditionalFiles Include="../CharMod/localization/**/*.json" />
     </ItemGroup>
 
